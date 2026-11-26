@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Workflows</title>
+<meta name="description" content="Using AI is not the same as running agents. Seven agents for leadership work in a product organization, by Uta Knablein.">
+<meta property="og:title" content="Agent Workflows">
+<meta property="og:description" content="Using AI is not the same as running agents. Seven agents for leadership work, each with a trigger, limits and a named person who decides.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://utaknablein.github.io/agent-workflows/">
+<meta property="og:image" content="https://utaknablein.github.io/agent-workflows/thumbnail.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Using AI is not the same as running agents.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://utaknablein.github.io/agent-workflows/thumbnail.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B1A38'/%3E%3Crect x='5' y='11' width='9' height='10' rx='2' fill='%234A8AE6'/%3E%3Crect x='14' y='15' width='5' height='2' fill='%23A8B4CE'/%3E%3Ccircle cx='23' cy='16' r='5' fill='%23C4961F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Century+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0B1A38; --panel:#13264C; --ink:#F4F0E6; --muted:#A8B4CE; --rule:#2B3D68;
+  --gold:#C4961F; --gold-hi:#E3B94A; --blue:#4A8AE6; --blue-hi:#8DB6F5;
+  --font:"Century Gothic","CenturyGothic","Avenir Next","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1.03rem;line-height:1.6}
+a{color:inherit;text-underline-offset:.18em}
+a:hover{color:var(--gold-hi)}
+:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px;border-radius:6px}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.5rem}
+header.top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.5rem 0 0;font-size:1rem}
+header.top .name{font-weight:700}
+header.top nav a{margin-left:1.25rem}
+
+.hero{padding:4rem 0 2.25rem}
+h1{font-weight:400;font-size:clamp(2.2rem,5.2vw,4rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 1.4rem;max-width:52rem;text-wrap:balance}
+.lede{font-size:1.18rem;line-height:1.5;max-width:44rem;margin:0}
+
+/* system map */
+.maphead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:.75rem 2rem;margin:0 0 1.25rem}
+.maphead p{margin:0;color:var(--muted);font-size:1rem}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.95rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:.5rem}
+.legend i{width:1.5rem;height:.9rem;border-radius:4px;display:inline-block}
+.legend .a{background:var(--blue)} .legend .h{background:var(--gold)} .legend .l{box-shadow:inset 0 0 0 2px var(--gold)}
+.map{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);column-gap:2.6rem;row-gap:.7rem;align-items:stretch}
+.map .colhd{color:var(--muted);font-size:.95rem;padding-bottom:.15rem}
+.row{display:contents}
+.cell{position:relative;display:flex;align-items:center;min-height:3.6rem;font-size:.98rem;line-height:1.35}
+.trig{color:var(--ink)}
+.cell.link::after{content:"";position:absolute;right:-2.6rem;top:50%;width:2.6rem;height:2px;margin-top:-1px;background:linear-gradient(var(--muted),var(--muted)) left/calc(100% - 9px) 2px no-repeat}
+.cell.link::before{content:"";position:absolute;right:-2.6rem;top:50%;margin-top:-5px;margin-right:2px;border-left:8px solid var(--muted);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.trig.link::after{right:-2.6rem}
+button.agent{font:inherit;font-weight:700;color:#061126;background:var(--blue);border:0;border-radius:10px;padding:.6rem .9rem;width:100%;min-height:3.6rem;text-align:left;cursor:pointer;line-height:1.25}
+button.agent small{display:block;font-weight:400;font-size:.82rem;opacity:.85}
+button.agent:hover{background:var(--blue-hi)}
+button.agent[aria-pressed="true"]{background:#fff;box-shadow:0 0 0 3px var(--blue)}
+.human{background:var(--gold);color:#0B1A38;font-weight:700;border-radius:999px;padding:.55rem 1.1rem;width:100%;min-height:3.6rem}
+.out{color:var(--ink)}
+.out small,.log small{display:block;color:var(--muted);font-size:.85rem;font-weight:400}
+.log{grid-column:4;grid-row:3 / span 3;border-radius:12px;box-shadow:inset 0 0 0 2px var(--gold);padding:1rem 1.1rem;display:flex;flex-direction:column;justify-content:center;font-weight:700;font-size:1.15rem}
+.log small{margin-top:.4rem;line-height:1.4}
+.out.m{display:none}
+
+/* detail */
+.detail{background:var(--panel);border-radius:14px;padding:2rem 2rem 2.25rem;margin:2rem 0 0}
+.detail h2{margin:0 0 .4rem}
+.detail .sum{font-size:1.12rem;max-width:46rem;margin:0 0 1.75rem}
+.perm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem;margin-bottom:1.75rem}
+.perm h3,.two h3{font-size:1rem;margin:0 0 .5rem;padding-top:.7rem;border-top:4px solid var(--rule)}
+.perm .p1 h3{border-color:var(--blue)} .perm .p2 h3{border-color:var(--gold)} .perm .p3 h3{border-color:#F4F0E6}
+.perm ul,.two ul{margin:0;padding-left:1.1rem;font-size:.98rem}
+.perm li,.two li{margin-bottom:.3rem}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 2.5rem}
+.two p{margin:0;font-size:.98rem}
+.two table{font-size:.95rem;margin:0;width:100%}
+.detail .more{margin:1.75rem 0 0;font-size:.98rem}
+
+section.block{border-top:1.5px solid var(--gold);padding:3.25rem 0 3.75rem;margin-top:3.5rem}
+section.block + section.block{margin-top:0}
+h2{font-weight:700;font-size:clamp(1.5rem,2.8vw,2rem);line-height:1.15;letter-spacing:-.015em;margin:0 0 .75rem;max-width:40rem;text-wrap:balance}
+.take{font-size:1.12rem;max-width:42rem;margin:0 0 2rem}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 2.5rem}
+.grid3 h3,.grid2 h3{font-size:1.08rem;margin:0 0 .35rem}
+.grid3 p,.grid2 p{margin:0;font-size:.98rem;color:#DDE3F0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 3rem}
+table{border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.6rem 1rem .6rem 0;border-bottom:1px solid var(--rule)}
+th{font-weight:700;color:var(--muted);font-size:.9rem}
+.score{width:100%}
+.score td:first-child{font-weight:700;white-space:nowrap}
+.verdict{display:inline-block;font-weight:700;border-radius:999px;padding:.15rem .8rem;white-space:nowrap}
+.verdict.keep{background:var(--blue);color:#061126}
+.verdict.fix{background:var(--gold);color:#0B1A38}
+.scroll{overflow-x:auto}
+ol.week{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5rem}
+ol.week li{border-top:4px solid var(--gold);padding-top:.8rem;font-size:.96rem}
+ol.week b{display:block;color:var(--gold-hi);font-size:1.15rem;margin-bottom:.3rem}
+.note{color:var(--muted);font-size:.95rem;max-width:44rem;margin:1.5rem 0 0}
+.btn{display:inline-block;background:var(--gold);color:#0B1A38;text-decoration:none;border-radius:999px;padding:.6rem 1.3rem;font-weight:700;margin:0 .75rem .5rem 0}
+.btn:hover{background:var(--ink);color:#0B1A38}
+.close p{max-width:36rem;margin:0 0 1rem}
+footer{border-top:1px solid var(--rule);padding:1.5rem 0 3rem;color:var(--muted);font-size:.95rem}
+
+@media (max-width:900px){
+  .hero{padding:2.75rem 0 1.75rem}
+  .map{display:block}
+  .map .colhd,.log{display:none}
+  .row{display:block;background:var(--panel);border-radius:12px;padding:1rem;margin-bottom:.9rem}
+  .cell{min-height:0;margin-bottom:1.35rem}
+  .row .cell:last-child{margin-bottom:0}
+  .cell.link::after{right:auto;left:1.2rem;top:auto;bottom:-1.2rem;width:2px;height:.75rem;margin:0;background:var(--muted)}
+  .cell.link::before{right:auto;left:1.2rem;top:auto;bottom:-1.3rem;margin:0 0 0 -4px;border:0;border-top:7px solid var(--muted);border-left:5px solid transparent;border-right:5px solid transparent}
+  .out.m{display:flex;flex-direction:column;align-items:flex-start}
+  .human{min-height:0;width:auto;display:inline-flex}
+  .cell.hc{display:block}
+  .perm,.two,.grid3,.grid2{grid-template-columns:1fr}
+  ol.week{grid-template-columns:1fr 1fr}
+  .detail{padding:1.4rem 1.1rem 1.6rem}
+  header.top nav a:first-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <span class="name">Agent Workflows</span>
+  <nav><a href="https://github.com/utaknablein/agent-workflows">The full specs on GitHub</a><a href="https://www.utaknablein.com">Uta Knablein</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <h1>Using AI is not the same as running agents.</h1>
+  <p class="lede">Using AI means a person pastes a prompt into a chat. Running agents means software that is triggered by events, works within set permissions, and hands off to a named person who decides. Here are seven agents for leadership work in a product organization, and how they fit together.</p>
+</div>
+
+<div class="maphead">
+  <p>Select an agent to see what it may do alone, and where it has to stop.</p>
+  <p class="legend"><span><i class="a"></i>An agent works</span><span><i class="h"></i>A person decides</span><span><i class="l"></i>The decision log</span></p>
+</div>
+<div class="map" id="map"></div>
+
+<div class="detail" id="detail" aria-live="polite"></div>
+
+<section class="block">
+  <h2>Manage agents like a team</h2>
+  <p class="take">Agents need the same management discipline as people. These are the rules I recommend to leadership teams, and apply to my own work.</p>
+  <div class="grid3">
+    <div><h3>Every agent has a named human owner</h3><p>Not a team. A person who answers for its output.</p></div>
+    <div><h3>Permissions are set before it runs</h3><p>Research, drafting and analysis can be autonomous. Sending, publishing, committing budget or speaking for the company never is.</p></div>
+    <div><h3>Confidential data stays in approved tools</h3><p>Board materials, financials and customer data stay inside systems the company has cleared for them.</p></div>
+    <div><h3>Agents are reviewed like direct reports</h3><p>Quarterly, against a scorecard. Agents that do not earn their place get retired.</p></div>
+    <div><h3>Design for failure, do not discover it</h3><p>Every agent here has its failure modes written down before it runs.</p></div>
+    <div><h3>Measure decisions, not hours</h3><p>Hours saved is the wrong return on AI. Decisions made better and sooner is the right one.</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>A good agent can still get a "Fix"</h2>
+  <p class="take">Each quarter the owner reviews every agent against five questions. In this worked example, the agent with the best catches is the one sent back for repair, because one number in a board pack was wrong.</p>
+  <div class="scroll">
+  <table class="score">
+    <thead><tr><th>Agent</th><th>Is its work used?</th><th>What did it catch?</th><th>What did it get wrong?</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Decision memo</td><td>9 of 11 drafts accepted with minor edits</td><td>2 earlier decisions the thread had forgotten</td><td>1 misattributed quote, fixed by requiring message links</td><td><span class="verdict keep">Keep</span></td></tr>
+      <tr><td>Board pre-read</td><td>1 of 1 draft used; the CEO rewrote section 1</td><td>1 missed commitment that no team update mentioned</td><td>1 number corrected by the CFO</td><td><span class="verdict fix">Fix</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Lumen is an invented company. Nothing here describes a real company, person or dataset. The five questions: is its work used, does it catch what we would miss, is it getting things wrong, does it know its limits, and are decisions better or faster. The last one matters most.</p>
+</section>
+
+<section class="block">
+  <h2>What does not work</h2>
+  <p class="take">The failures are from my own use. The pattern in every spec came from the version that did not work.</p>
+  <div class="grid2">
+    <div><h3>Agents that reassure</h3><p>Models tend to agree with whoever set them up. Every agent here is instructed to state the case against.</p></div>
+    <div><h3>Too many tools in one agent</h3><p>I once automated a daily research brief that combined live web search with structured output. It broke every other day. The simpler version held up.</p></div>
+    <div><h3>Letting summaries replace sources</h3><p>The human at the checkpoint reads the original for anything that matters.</p></div>
+    <div><h3>Agents without an owner</h3><p>They drift, nobody notices, and their output quietly stops being trusted.</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Start with one agent, in one week</h2>
+  <p class="take">The decision memo agent. It needs only read access to a chat tool and a template, it fires rarely, and one person reviews its output before anyone else sees it.</p>
+  <ol class="week">
+    <li><b>Day 1</b>Agree the trigger thresholds. Name the owner.</li>
+    <li><b>Day 2</b>Write the "must never do" column for your organization.</li>
+    <li><b>Day 3</b>Run it by hand on three past stalled threads. Read the drafts with the people who were in them.</li>
+    <li><b>Day 4</b>Fix the instructions. Log the change.</li>
+    <li><b>Day 5</b>Switch the trigger on for one team's channels. Not the whole company.</li>
+  </ol>
+  <p class="note">Review it on the scorecard after a quarter. Then decide whether a second agent earns its place.</p>
+</section>
+
+<section class="block close">
+  <h2>Who built this</h2>
+  <p>I am Uta Knablein. I advise leadership teams on running AI as part of their operating model. I built this to make that advice concrete: what fires an agent, what it may read and do alone, when it stops and asks, who decides, and how you know after a quarter whether it earned its place.</p>
+  <p><a class="btn" href="https://github.com/utaknablein/agent-workflows">Read the seven specs</a><a class="btn" href="https://github.com/utaknablein/agent-workflows/tree/main/examples">See what the agents produce</a></p>
+  <p><a href="https://www.utaknablein.com">utaknablein.com</a></p>
+</section>
+</main>
+
+<footer>© 2026 Uta Knablein. Specifications and worked examples. The agents described here are designs, not a running product.</footer>
+</div>
+<script>
+const AGENTS = [{"id":"decision-memo","title":"Decision Memo","summary":"Watches for debates that have stalled, and turns them into a one-page decision memo with the decision stated, the options laid out, and a suggested owner and date.","head":{"Trigger":"A thread passes 20 messages or 7 days without a decision","Owner":"Chief of staff or CPO","Output":"Draft decision memo","Checkpoint":"Proposed decision owner"},"alone":["Read the thread and linked documents","Draft the memo","Check the decision log for prior decisions"],"approval":["Share the memo with the thread's participants","Assign the owner and the decision date","Add the entry to the decision log"],"never":["Recommend an option","Post in the thread or reply on anyone's behalf","Summarize a person's position without quoting them"],"checkpoint":"The owner checks that every person's position is fair, that \"do nothing\" is included, and that the decision is really one decision. People will read this memo about themselves. An unfair summary damages trust more than a slow decision.","escalation":["The thread involves personnel matters, legal disputes or anything confidential","It finds the same decision in the log from the last 90 days (a remade decision is a signal worth a human's attention)","It cannot identify any clear decision in the thread"],"metrics":[["Days from trigger to decision, versus stalled threads before the agent","Falling"],["Memos accepted by the owner without substantial rework","Above 80%"],["Remade decisions flagged that a person confirmed","Tracked"]],"wrong":["It picks a side. Summaries lean toward whoever wrote the most or the last. That is why it may not recommend, and why positions are quoted.","It smooths disagreement. \"The team broadly agrees\" is often false, and hidden disagreement comes back later.","It misses that there are two decisions. Many stuck threads are stuck because two decisions are tangled together. Question 1 exists to catch this."]},{"id":"red-team","title":"Red-Team","summary":"Makes the strongest honest case against a plan before it is committed: a pre-mortem, the unchecked assumptions, and what a competitor would do next.","head":{"Trigger":"A plan is marked as a one-way door","Owner":"Head of strategy or CPO","Output":"Red-team brief","Checkpoint":"The plan's owner, before approval"},"alone":["Read the plan and its data","Research competitors and prior art","Draft the red-team brief"],"approval":["Share the brief beyond the plan's owner","Add risks to the risk register"],"never":["Block or delay the plan","Soften findings to be diplomatic","Present inferences as facts"],"checkpoint":"The owner checks that step 2 genuinely argues against the plan, opens every source, and turns the top two testable assumptions into owners and dates before the plan moves forward.","escalation":["An assumption that would sink the plan has no evidence at all behind it","The plan contradicts a decision already recorded in the decision log"],"metrics":[["Risks flagged that the owner confirmed were real and new","At least one per brief"],["Plans changed as a result of the brief","Tracked"],["Post-launch problems the brief had predicted, versus missed","Reviewed after 6 and 18 months"]],"wrong":["Soft critique. Without an explicit instruction to argue against, models reassure. If step 2 is weak, the instructions need tightening.","Generic risks. \"Execution risk\" is true of every plan. Only risks specific to this one count.","Confusing vocabulary with ideas. A crowded term does not make the claim underneath it unoriginal, and a fresh term does not make an old idea new. Step 4 separates the two. This distinction changed how I position my own frameworks: cite the established problem, then state the specific contribution."]},{"id":"roadmap-coherence","title":"Roadmap Coherence","summary":"Reads every roadmap, OKR sheet and planning document in the organization, and reports where they conflict, overlap or quietly disagree.","head":{"Trigger":"A planning cycle opens, or any roadmap changes","Owner":"CPO","Output":"Coherence report","Checkpoint":"CPO, then the leadership team"},"alone":["Read and compare all registered plans","Draft the coherence report","Flag new conflicts when a plan changes"],"approval":["Share the report beyond the CPO","Contact a team about a conflict"],"never":["Edit any roadmap","Recommend what to cut","Rank teams or individuals"],"checkpoint":"The CPO confirms every conflict and duplicate with the owners before acting. Two documents can describe the same plan in different words. The CPO also sets the tone for sharing: this is a map of the system, not a scorecard of teams.","escalation":["A change creates a direct conflict with a committed launch date","The number of distinct roadmaps increases"],"metrics":[["Distinct roadmaps in the organization","Falling toward one"],["Conflicts confirmed real by owners","Above 70% of those flagged"],["Orphan items stopped or linked to a goal after each cycle","Tracked"]],"wrong":["It only sees what is written down. Part of the real roadmap lives in people's heads and in meeting commitments. The report starts conversations; it does not replace them.","It flags wording as conflict. Every conflict needs a person to confirm it is real.","It becomes a weapon. If teams feel audited, they stop registering their real plans. That is why it never ranks teams."]},{"id":"market-landscape","title":"Market Landscape","summary":"Maps who already solves a problem, where the real gap is, and why that gap might stay empty, before anyone spends time building.","head":{"Trigger":"A new product idea is logged","Owner":"Product lead for the idea","Output":"Landscape brief and risk list","Checkpoint":"Product lead, before discovery starts"},"alone":["Research public sources","Draft the landscape and risk list","Refresh pricing and examples"],"approval":["Share the brief beyond the product team","Pass the risk list to the discovery agent"],"never":["Contact competitors or their customers","Present inferences as findings","Recommend building or not building"],"checkpoint":"The product lead checks that the brief covers how people solve this without a product, opens the pricing sources, and confirms step 4 is substantial. A landscape with a gap and no reasons it might stay empty is a sales pitch, not research.","escalation":["It finds a direct competitor already doing the idea as described","It cannot find enough public information to say anything reliable"],"metrics":[["Risks from step 4 later confirmed in discovery","Tracked"],["Competitors or substitutes found later that the brief missed","Zero"],["Ideas stopped or narrowed before build, based on the brief","Tracked"]],"wrong":["The gap is rarely the most valuable output. The list of reasons the gap is empty is. It becomes the risk register and shapes the interview questions.","Broad ideas test badly. \"Narrow it to one specific, high-frequency decision\" has been the recommendation more than once, and it is usually right.","Solution framing skews the research. Framing the problem from the customer's side, not the solution's, changes what it finds."]},{"id":"board-pre-read","title":"Board Pre-Read","summary":"Drafts the board or leadership pre-read from the numbers, the decision log and team updates, checks last quarter's commitments, and predicts the hardest questions.","head":{"Trigger":"14 days before a board meeting or quarterly review","Owner":"CEO (or CPO for a product review)","Output":"Draft pre-read and question list","Checkpoint":"CEO, then CFO for every number"},"alone":["Read the inputs above","Draft the pre-read and question list","Flag inconsistencies between sources"],"approval":["Share the draft with anyone besides the CEO and CFO","Include any forward-looking number"],"never":["Send anything to board members","Change or restate a financial figure","Omit a missed commitment"],"checkpoint":"- CFO: every number, against the system of record.\n- CEO: the commitments check, and the story. The agent drafts. The CEO decides what the quarter means and signs it.","escalation":["A commitment made to the board was missed and is not mentioned in any team update","Finance and team numbers disagree by more than an agreed threshold"],"metrics":[["Numbers corrected by the CFO at checkpoint","Falling to zero"],["Board questions that were on the predicted list","Above 70%"],["Missed commitments surfaced by the agent before the board noticed","Tracked, and all of them"]],"wrong":["It spins. Drafts tend to lead with wins and bury misses. Boards notice. \"Lead with the misses\" is in the instructions for a reason.","Definitions differ. Team updates often define metrics differently from finance. The consistency check catches some; the CFO catches the rest.","Generic questions. \"What is your AI strategy?\" is always on the list. The useful questions are tied to this quarter's specific numbers."]},{"id":"due-diligence","title":"Due Diligence","summary":"Prepares a briefing on a company before a partnership, acquisition, advisory or board conversation: strategy, product, leadership, risks, and the questions worth asking.","head":{"Trigger":"A meeting with an external company is scheduled with a tagged purpose","Owner":"The executive taking the meeting","Output":"Company briefing","Checkpoint":"That executive, before the meeting"},"alone":["Research public sources","Read internal notes on prior contact","Draft the briefing and questions"],"approval":["Share the briefing beyond the meeting attendees","Store the briefing in shared systems"],"never":["Contact the company or anyone at it","Research individuals beyond professional roles and public statements","Present undated information as current"],"checkpoint":"The executive checks dates and opens the key sources, especially anything about people. They cut any question the company's own website answers. The best questions are the ones only a conversation can answer.","escalation":["Active litigation, a regulatory action or a major leadership departure in the last 90 days","A conflict of interest with an existing partner, client or investment"],"metrics":[["Briefing facts found to be out of date at checkpoint","Falling to zero"],["Questions used in the meeting","Tracked"],["Material facts learned in the meeting that were public but missed","Zero"]],"wrong":["Stale facts presented as current. An executive who left last month, a strategy from two years ago. That is why every claim carries a date.","Repeating the company's own story. Step 2 separates what they say from what they do. That gap is usually the most useful finding.","Drifting into dossiers on people. The briefing is about the business. Professional roles and public statements only."]},{"id":"discovery","title":"Discovery","summary":"Prepares customer-discovery interview guides from the riskiest assumptions, then synthesizes interview notes as they arrive, without letting the team hear what it wants to hear.","head":{"Trigger":"A risk list arrives, or interview notes are added","Owner":"Product lead","Output":"Interview guide; rolling synthesis","Checkpoint":"Product lead, after every five interviews"},"alone":["Draft interview guides","Update the rolling synthesis","Flag leading questions"],"approval":["Change the guide between rounds","Share synthesis beyond the product team"],"never":["Contact interviewees","Quote anything not in the notes, word for word","Identify interviewees outside the team"],"checkpoint":"After every five interviews, the product lead checks each claimed pattern against the notes, confirms every quote is real, and marks any interview where the interviewer defended the concept. That interview's reaction to the concept does not count.","escalation":["A core assumption has broken in three or more interviews","Notes suggest the interviewer is leading or defending the concept"],"metrics":[["Patterns claimed that the product lead could not confirm in the notes","Zero"],["Quotes that do not match the notes exactly","Zero"],["Days from last interview to a build, narrow or stop decision","Falling"]],"wrong":["Invented patterns. With five interviews, \"a clear trend\" is usually two people. Every claim needs a count.","Do not defend the concept. When someone says \"I would not use that, I would call three people I trust,\" the right response is \"why those three?\" That answer has taught me more than anyone telling me they love the idea.","\"Who else should I talk to?\" is how ten interviews become forty without a recruiting budget.","A second story (\"yes, that happened to me again when...\") is a stronger signal than any rating of the concept."]}];
+const ROWS = [
+  { id: "market-landscape", group: "Plan", trig: "A new product idea is logged", human: "Product lead", out: "The risk list", sub: "goes to the discovery agent" },
+  { id: "discovery", group: "Learn", trig: "A risk list arrives, or interview notes are added", human: "Product lead", log: true },
+  { id: "decision-memo", group: "Decide", trig: "A thread passes 20 messages or 7 days without a decision", human: "Decision owner", log: true },
+  { id: "red-team", group: "Decide", trig: "A plan is marked as a one-way door", human: "The plan's owner", log: true },
+  { id: "roadmap-coherence", group: "Plan", trig: "A planning cycle opens, or a roadmap changes", human: "CPO", out: "The leadership team", sub: "gets one decision to make" },
+  { id: "board-pre-read", group: "Govern", trig: "14 days before a board meeting", human: "CEO, then CFO", out: "The board", sub: "the pre-read draws on the decision log" },
+  { id: "due-diligence", group: "Govern", trig: "A meeting with an external company is scheduled", human: "The executive", out: "The meeting", sub: "with questions only a conversation can answer" },
+];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const byId = Object.fromEntries(AGENTS.map((a) => [a.id, a]));
+const sentence = (s) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+const label = (a) => sentence(a.title).replace("Red-team", "Red-team") + " agent";
+
+$("map").innerHTML = `<span class="colhd">When this happens</span><span class="colhd">An agent does the work</span><span class="colhd">A person decides</span><span class="colhd">And it leads to</span>` +
+  ROWS.map((r, i) => `<div class="row">
+    <div class="cell trig link" style="grid-column:1;grid-row:${i + 2}">${esc(r.trig)}</div>
+    <div class="cell link" style="grid-column:2;grid-row:${i + 2}"><button class="agent" type="button" data-id="${r.id}" aria-pressed="false">${esc(label(byId[r.id]))}<small>${esc(byId[r.id].head.Output)}</small></button></div>
+    <div class="cell hc link" style="grid-column:3;grid-row:${i + 2}"><span class="cell human">${esc(r.human)}</span></div>
+    ${r.log ? `<div class="cell out m"><b>The decision log</b><small>where every decision is recorded</small></div>`
+            : `<div class="cell out" style="grid-column:4;grid-row:${i + 2};display:block;align-self:center"><b>${esc(r.out)}</b><small>${esc(r.sub)}</small></div>`}
+  </div>`).join("") +
+  `<div class="log">The decision log<small>The spine of the system. Every agent that informs a decision writes to it, and the board pre-read reads from it.</small></div>`;
+
+const lead = (s) => { const i = s.indexOf(". "); return i > 0 && i < 70 ? `<b>${esc(s.slice(0, i + 1))}</b>${esc(s.slice(i + 1))}` : esc(s); };
+function show(id, scroll) {
+  const a = byId[id];
+  document.querySelectorAll("button.agent").forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === id));
+  const check = a.checkpoint.replace(/^- /gm, "").replace(/\n/g, " ");
+  $("detail").innerHTML = `<h2>${esc(label(a))}</h2><p class="sum">${esc(a.summary)}</p>
+   <div class="perm">
+     <div class="p1"><h3>May do alone</h3><ul>${a.alone.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+     <div class="p2"><h3>Needs a person's approval</h3><ul>${a.approval.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+     <div class="p3"><h3>Must never do</h3><ul>${a.never.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+   </div>
+   <div class="two">
+     <div><h3>Where a person decides</h3><p>${esc(check)}</p></div>
+     <div><h3>It stops and asks when</h3><ul>${a.escalation.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+     <div><h3>How you know it is working</h3><table>${a.metrics.map((m) => `<tr><td>${esc(m[0])}</td><td>${esc(m[1])}</td></tr>`).join("")}</table></div>
+     <div><h3>Where it goes wrong</h3><ul>${a.wrong.slice(0, 3).map((x) => `<li>${lead(x)}</li>`).join("")}</ul></div>
+   </div>
+   <p class="more"><a href="https://github.com/utaknablein/agent-workflows/blob/main/workflows/${a.id}-agent.md">Read the full spec, including its instructions</a></p>`;
+  if (scroll && matchMedia("(max-width:900px)").matches) $("detail").scrollIntoView({ block: "start" });
+}
+$("map").addEventListener("click", (e) => { const b = e.target.closest("button.agent"); if (b) show(b.dataset.id, true); });
+show("decision-memo", false);
+</script>
+</body>
+</html>
